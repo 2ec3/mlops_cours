@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.19.9"
+__generated_with = "0.26.1"
 app = marimo.App()
 
 
@@ -16,7 +16,6 @@ def _(mo):
     mo.md(r"""
     # 3. Modèles de boosting
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -34,7 +33,6 @@ def _(mo):
 
     <img src="https://media.giphy.com/media/xUA7b4arnbo3THfzi0/giphy.gif" width="300" />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -44,7 +42,6 @@ def _(mo):
 
     Reprenons l'échantillon que nous avons étudié auparavant.
     """)
-    return
 
 
 @app.cell
@@ -77,7 +74,6 @@ def _(mo):
 
     Nous allons donc **transformer l'échantillon** afin d'obtenir ces informations.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -89,7 +85,6 @@ def _(mo):
 
     Commençons par construire la colonne `purchased`.
     """)
-    return
 
 
 @app.cell
@@ -115,7 +110,6 @@ def _(mo):
 
     Effectuons la même chose pour le nombre de vues dans la session en créant la colonne `num_views`.
     """)
-    return
 
 
 @app.cell
@@ -131,7 +125,6 @@ def _(events_per_session, np):
         ['num_views_product'].transform("sum")
 
     events_per_session.sample(n=5)
-    return
 
 
 @app.cell(hide_code=True)
@@ -139,7 +132,6 @@ def _(mo):
     mo.md(r"""
     Nous allons également effectuer un `split` sur la colonne `category_code` pour récupérer la catégorie et la sous-catégorie de chaque produit (si elles existent).
     """)
-    return
 
 
 @app.cell
@@ -148,7 +140,6 @@ def _(events_per_session):
         .str.split(".",expand=True)[0].astype('category')
     events_per_session['sub_category'] = events_per_session['category_code'] \
         .str.split(".",expand=True)[1].astype('category')
-    return
 
 
 @app.cell(hide_code=True)
@@ -156,7 +147,6 @@ def _(mo):
     mo.md(r"""
     Enfin, nous convertissons la colonne `event_time` en objet `datetime`, ce qui nous permet de récupérer précisément l'heure, la minute et le jour de la semaine associés à l'événement.
     """)
-    return
 
 
 @app.cell
@@ -166,7 +156,6 @@ def _(events_per_session, pd):
     events_per_session["hour"] = events_per_session["event_time"].dt.hour
     events_per_session["minute"] = events_per_session["event_time"].dt.minute
     events_per_session["weekday"] = events_per_session["event_time"].dt.dayofweek
-    return
 
 
 @app.cell(hide_code=True)
@@ -176,7 +165,6 @@ def _(mo):
 
     Regardons maintenant les sessions de chaque utilisateur. Nous allons commencer par déterminer les durées de chaque session. Pour cela, la méthode la plus facile consiste à regrouper les observations par `user_session`, puis à calculer le minimum et le maximum de la colonne `event_time`.
     """)
-    return
 
 
 @app.cell
@@ -205,7 +193,6 @@ def _(mo):
     mo.md(r"""
     Une fois calculé, nous avons simplement besoin de faire **une jointure** avec le DataFrame `events_per_session`, dont le résultat sera stocké dans le DataFrame `dataset`.
     """)
-    return
 
 
 @app.cell
@@ -235,7 +222,6 @@ def _(mo):
 
     Autre question qui peut se révéler intéressante : l'utilisateur a-t-il déjà eu d'autres sessions auparavant ? Pour cela, il est important d'établir une **relation d'ordre**, notamment avec `event_time`.
     """)
-    return
 
 
 @app.cell
@@ -261,7 +247,6 @@ def _(mo):
     mo.md(r"""
     Comme toujours, nous effectuons une jointure avec `dataset`.
     """)
-    return
 
 
 @app.cell
@@ -275,7 +260,6 @@ def _(mo):
     mo.md(r"""
     Une dernière information qui pourrait également être utile, c'est de savoir si l'utilisateur a déjà vu un produit en particulier dans une session précédente. Elle ressemble fortement à la transformation précédente, si ce n'est qu'il faut également prendre en compte le `product_id` et le `user_id`.
     """)
-    return
 
 
 @app.cell
@@ -292,7 +276,6 @@ def _(mo):
     mo.md(r"""
     Enfin, nous allons supprimer les lignes doublons par rapport aux colonnes `user_session`, `product_id` et `purchased`, si par exemple un utilisateur a acheté plus d'une fois un même produit (auquel cas, l'issue serait toujours la classe positive à partir du moment où le produit est acheté au moins une fois).
     """)
-    return
 
 
 @app.cell
@@ -308,7 +291,6 @@ def _(mo):
     mo.md(r"""
     Nous pouvons maintenant vérifier la proportion des deux classes présentes dans le jeu de données.
     """)
-    return
 
 
 @app.cell
@@ -316,7 +298,6 @@ def _(dataset_3):
     print('Taille du jeu de données :', dataset_3.shape[0])
     print('Proportion des classes :')
     dataset_3['purchased'].value_counts() / dataset_3.shape[0]
-    return
 
 
 @app.cell(hide_code=True)
@@ -324,13 +305,11 @@ def _(mo):
     mo.md(r"""
     Notre jeu de données n'est déséquilibré, il n'y a donc pas de ré-échantillonnage à appliquer.
     """)
-    return
 
 
 @app.cell
 def _(dataset_3, os):
     dataset_3.to_csv(os.path.expanduser('data/primary1.csv'), index=False)
-    return
 
 
 @app.cell(hide_code=True)
@@ -340,7 +319,6 @@ def _(mo):
 
     Maintenant que notre DataFrame `dataset` contient les observations, nous devons appliquer une étape de **feature engineering** pour que la base d'apprentissage soit transformée numériquement et utilisable par notre modèle. Il n'y a, en réalité, que trois colonnes à encoder : `brand`, `category` et `sub_category`.
     """)
-    return
 
 
 @app.cell
@@ -366,13 +344,11 @@ def _(mo):
     mo.md(r"""
     Vérifions qu'il n'y a pas de valeurs manquantes.
     """)
-    return
 
 
 @app.cell
 def _(features):
     features.isna().sum()
-    return
 
 
 @app.cell(hide_code=True)
@@ -380,7 +356,6 @@ def _(mo):
     mo.md(r"""
     À partir de là, nous allons créer la base d'apprentissage $(X, y)$ constituée des *features* puis séparer la base en deux sous-ensembles.
     """)
-    return
 
 
 @app.cell
@@ -412,7 +387,6 @@ def _(mo):
     Il est important d'avoir une consistance sur les ensembles utilisés pour entraîner les modèles et pour les évaluer.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -420,7 +394,6 @@ def _(mo):
     mo.md(r"""
     Il se peut que nous ayons des problème lié au typage des colonnes, lors de l'entrainement de notre modèle. Pour éviter ce cas, nous allons forcer le passage des colonnes :
     """)
-    return
 
 
 @app.cell
@@ -432,7 +405,6 @@ def _(X, X_test, X_train, os, y, y_test, y_train):
     X_test.to_csv(os.path.expanduser("data/X_test.csv"), index=False)
     y_train.to_csv(os.path.expanduser("data/y_train.csv"), index=False)
     y_test.to_csv(os.path.expanduser("data/y_test.csv"), index=False)
-    return
 
 
 @app.cell(hide_code=True)
@@ -469,7 +441,6 @@ def _(mo):
     - `n_estimators` pour déterminer le nombre d'arbres à calibrer.
     - `learning_rate` pour spécifier le taux d'apprentissage de chaque arbre.
     """)
-    return
 
 
 @app.cell
@@ -489,13 +460,12 @@ def _(mo):
     Pour rappel, la validation croisée est importante ici pour s'assurer que le score calculé pour un modèle est cohérent.
     ///
     """)
-    return
 
 
 @app.cell
 def _(RepeatedKFold):
     # On répète 3 fois un 5-Fold
-    rep_kfold = RepeatedKFold(n_splits=4, n_repeats=3)
+    rep_kfold = RepeatedKFold(n_splits=5, n_repeats=3)
 
     # Hyper-paramètres des modèles
     hyp_params = {
@@ -513,7 +483,6 @@ def _(mo):
     mo.md(r"""
     Nous laisserons les paramètres par défaut de l'objet `LGBMClassifier`.
     """)
-    return
 
 
 @app.cell
@@ -540,7 +509,6 @@ def _(mo):
     mo.md(r"""
     Regardons maintenant les scores sur les deux sous-ensembles.
     """)
-    return
 
 
 @app.cell
@@ -560,7 +528,6 @@ def _(np, pd, plt, scores_test, scores_train, sns):
     plt.title("Scores des modèles du k-Fold", fontsize=17)
     plt.gca().xaxis.set_major_formatter(mtick.PercentFormatter(1, 1))
     plt.show()
-    return
 
 
 @app.cell(hide_code=True)
@@ -570,7 +537,6 @@ def _(mo):
 
     À partir des ces résultats, nous pouvons maintenant calibrer un LightGBM sur le couple `(X_train, y_train)`.
     """)
-    return
 
 
 @app.cell
@@ -585,14 +551,12 @@ def _(mo):
     mo.md(r"""
     Calculons également les scores sur les ensembles.
     """)
-    return
 
 
 @app.cell
 def _(X_test, X_train, f1_score, model_1, y_test, y_train):
     print('Score Train : {:2.1f}%'.format(f1_score(y_train, model_1.predict(X_train)) * 100))
     print('Score Test : {:2.1f}%'.format(f1_score(y_test, model_1.predict(X_test)) * 100))
-    return
 
 
 @app.cell(hide_code=True)
@@ -600,7 +564,6 @@ def _(mo):
     mo.md(r"""
     Comme prévu, les scores sont très similaires à ceux obtenus lors du $k$-Fold.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -619,7 +582,7 @@ def _(mo):
     L'objectif ici est **d'inciter l'utilisateur à finaliser son panier**. Pour cela, une méthode consiste à proposer des réductions sur-mesure pour augmenter la probabilité que l'utilisateur termine par un achat. Il s'agit donc d'une problématique de classification binaire. Nous pouvons ainsi faire deux types d'erreurs.
 
     - Un **faux positif** consiste à prédire que l'utilisateur va acheter le produit alors qu'en réalité, il ne finalisera pas l'achat. Dans ce cas, proposer une réduction n'a que peu d'impact, puisqu'il y a de forte chances que l'utilisateur ne l'utilise pas.
-    - Un **faux négatif** consiste à prédire que l'utilisateur ne va pas acheter le produit alors qu'en réalité, il ne finalisera l'achat. Dans ce deuxième cas de figure, donner une réduction à cet utilisateur implique une perte de bénéfice, puisque l'utilisateur aurait tout de même acheté le produit, et ce même sans code de réduction.
+    - Un **faux négatif** consiste à prédire que l'utilisateur ne va pas acheter le produit alors qu'en réalité, il finalisera l'achat. Dans ce deuxième cas de figure, donner une réduction à cet utilisateur implique une perte de bénéfice, puisque l'utilisateur aurait tout de même acheté le produit, et ce même sans code de réduction.
 
     Ici, nous voyons que le faux négatif a **plus d'impact** en terme économique que le faux positif. En effet, il vaut mieux qu'un utilisateur achète à prix réduit plutôt qu'il n'achète pas un produit. À l'inverse, on a tout intérêt à ne pas proposer de réduction à un utilisateur qui achèterai un produit même sans code de réduction.
 
@@ -657,7 +620,6 @@ def _(mo):
 
     $$\text{Score}_{\text{F1}}=2 \frac{\text{Precision} \times \text{Rappel}}{\text{Precision} + \text{Rappel}}$$
     """)
-    return
 
 
 @app.cell
@@ -665,7 +627,6 @@ def _(X_test, model_1, y_test):
     from sklearn.metrics import recall_score, precision_score
     print('Precision Test : {:2.1f}%'.format(precision_score(y_test, model_1.predict(X_test)) * 100))
     print('Recall Test : {:2.1f}%'.format(recall_score(y_test, model_1.predict(X_test)) * 100))
-    return
 
 
 @app.cell(hide_code=True)
@@ -679,7 +640,6 @@ def _(mo):
 
     Et très souvent, en essayant de déterminer les meilleurs hyper-paramètres, plutôt que d'utiliser une recherche par grille, les **méthodes bayésiennes** sont plus courantes.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -695,7 +655,6 @@ def _(mo):
 
     > ➡️ Le rôle du ML Engineer est, à terme, d'automatiser cette étape qui consiste à trouver le meilleur modèle (AutoML). C'est ce que nous allons voir avec <b>l'optimisation bayésienne</b>.
     """)
-    return
 
 
 @app.cell

@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.19.9"
+__generated_with = "0.26.1"
 app = marimo.App()
 
 
@@ -16,7 +16,6 @@ def _(mo):
     mo.md(r"""
     # 4. Optimisation des hyper-paramètres
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -34,7 +33,6 @@ def _(mo):
 
     <img src="https://media.giphy.com/media/cmqZM1lFsKHqo/giphy.gif" />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -57,7 +55,6 @@ def _(mo):
 
     Jusqu'ici, la plupart des approches utilise des recherches par grille (déterministes ou aléatoires) qui consiste à tester un nombre de points finis de jeux d'hyper-paramètres. Nous allons voir ici une autre approche, plus efficace dans certains cas.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -102,7 +99,6 @@ def _(mo):
 
     À l'inverse, si $\text{EI}_{y^*}(u)>0$, c'est qu'il existe un meilleur jeu d'hyper-paramètres $u$ pouvant amener à une augmentation du score par rapport au jeu actuel. Sans une introduction d'un nombre d'itérations maximale, les temps de calcul pourraient être bien trop élevés, non seulement parce qu'il est rare d'obtenir une valeur exacte en optimisation, mais également parce que l'entraînement du modèle $\hat{f}$ peut lui aussi dépendre de variations aléatoires (propre à ce dernier) et toujours engendrer des variations de scores pour un même $u$.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -156,7 +152,6 @@ def _(mo):
 
     Appliquons un TPE pour le modèle LightGBM.
     """)
-    return
 
 
 @app.cell
@@ -176,7 +171,6 @@ def _(mo):
     mo.md(r"""
     Nous allons charger la base d'apprentissage $(X,y)$ qui sera utilisé lors de l'optimisation bayésienne avec $k$-Fold, et les sous-ensembles d'entraînement et de test pour calibrer le modèle une fois les meilleurs hyper-paramètres obtenus.
     """)
-    return
 
 
 @app.cell
@@ -198,7 +192,6 @@ def _(mo):
 
     Comme le projet sera vérifié par ty, nous devons créer une classe `ModelSpec` afin
     """)
-    return
 
 
 @app.cell
@@ -215,7 +208,7 @@ def _():
         model_class: Callable[..., Any]  # Covers LGBMClassifier()
         params: dict[str, Any]  # Accepts hp.uniform etc.
         override_schemas: dict[str, type]
-    
+
     MODEL_SPECS: list[ModelSpec] = {
         "name": "LightGBM",
         "model_class": LGBMClassifier,
@@ -257,7 +250,6 @@ def _(mo):
 
     Dans certains cas, les hyper-paramètres de l'espace de recherche ne sont pas toujours entiers ($10.0$ au lieu de $10$), ce qui peut générer des erreurs. Le champ `override_schemas` contient une liste d'hyper-paramètres pour lesquels le conversion en nombre entier est explicite.
     """)
-    return
 
 
 @app.cell
@@ -272,7 +264,7 @@ def _(LGBMClassifier, MODEL_SPECS: "list[ModelSpec]", X, fmin, np, tpe, y):
                 params[param] = cast_instance(params[param])
 
             # On répète 3 fois un 5-Fold
-            rep_kfold = RepeatedKFold(n_splits=4, n_repeats=1)
+            rep_kfold = RepeatedKFold(n_splits=5, n_repeats=1)
             scores_test = []
             for train_I, test_I in rep_kfold.split(X):
                 X_fold_train = X.iloc[train_I, :]
@@ -301,7 +293,6 @@ def _(mo):
     mo.md(r"""
     En appelant la fonction `optimize_hyp`, les meilleurs hyper-paramètres vont être recherchés puis retournés une fois l'optimisation terminée. Nous récupérerons les hyper-paramètres optimaux dans la variable `optimum_params`.
     """)
-    return
 
 
 @app.cell
@@ -326,13 +317,11 @@ def _(mo):
     mo.md(r"""
     Affichons les hyper-paramètres optimaux.
     """)
-    return
 
 
 @app.cell
 def _(optimum_params):
     optimum_params
-    return
 
 
 @app.cell(hide_code=True)
@@ -340,7 +329,6 @@ def _(mo):
     mo.md(r"""
     Maintenant que nous les connaissons, nous pouvons entraîner un LightGBM avec ces hyper-paramètres.
     """)
-    return
 
 
 @app.cell
@@ -368,7 +356,6 @@ def _(X_test, f1_score, model, y_test):
     print("F1 Score : {:2.1f}%".format(f1_score(y_test, model.predict(X_test)) * 100))
     print("Precision : {:2.1f}%".format(precision_score(y_test, model.predict(X_test)) * 100))
     print("Recall : {:2.1f}%".format(recall_score(y_test, model.predict(X_test)) * 100))
-    return
 
 
 @app.cell(hide_code=True)
@@ -384,7 +371,6 @@ def _(mo):
 
     Nous allons enregistrer le modèle au format `pkl`, que l'on réutilisera pour l'évaluer et l'interpréter.
     """)
-    return
 
 
 @app.cell
@@ -392,7 +378,6 @@ def _(model, os):
     import joblib
 
     joblib.dump(model, os.path.expanduser("data/model.pkl"))
-    return
 
 
 @app.cell(hide_code=True)
@@ -406,7 +391,6 @@ def _(mo):
 
     Regardons la courbe de calibration de notre modèle optimisé.
     """)
-    return
 
 
 @app.cell
@@ -428,7 +412,6 @@ def _(X_test, model, plt, y_test):
     plt.gca().yaxis.set_major_formatter(mtick.PercentFormatter(1, 0))
     plt.title("Calibration Curve")
     plt.show()
-    return
 
 
 @app.cell(hide_code=True)
@@ -438,7 +421,6 @@ def _(mo):
 
     En dessous de cette valeur, nous observations quelques disparités, mais qui restent néanmoins maîtrisées sur l'ensemble des probabilités. Au vu de cette courbe, nous pouvons conclure que les proportions de classes positives sont globalement respectées selon les probabilités prédites.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -454,7 +436,6 @@ def _(mo):
 
     > ➡️ Dernière étape dans la construction du modèle : <b>validation et interprétation</b>.
     """)
-    return
 
 
 @app.cell

@@ -1,7 +1,7 @@
 import marimo
 
-__generated_with = "0.19.9"
-app = marimo.App()
+__generated_with = "0.26.1"
+app = marimo.App(width="full")
 
 
 @app.cell
@@ -16,7 +16,6 @@ def _(mo):
     mo.md(r"""
     # 5. Validation et interprétabilité
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -33,7 +32,6 @@ def _(mo):
 
     <img src="https://media.giphy.com/media/uvoECTG2uCTrG/giphy.gif" />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -43,7 +41,6 @@ def _(mo):
 
     Les premiers objectifs de la validation permettent de s'assurer que le modèle calibré respecte bien certaines contraintes qui ne sont pas uniquement liées aux performances ou au score.
     """)
-    return
 
 
 @app.cell
@@ -79,7 +76,6 @@ def _(mo):
 
     Pour mieux visualiser ce phénomène, il est courant de représenter les densités des deux classes sur un grahique. On affiche deux histogrammes, qui correspondent aux observations prédites positivement et négativement.
     """)
-    return
 
 
 @app.cell
@@ -100,7 +96,6 @@ def _(mtick, np, plt, sns, y_prob, y_test):
     plt.xlim(-0.05, 1.05)
     plt.title("Density Chart", fontsize=16)
     plt.show()
-    return
 
 
 @app.cell(hide_code=True)
@@ -108,7 +103,6 @@ def _(mo):
     mo.md(r"""
     Pour rappel, nous avions déjà calculé la courbe de calibration du modèle.
     """)
-    return
 
 
 @app.cell
@@ -128,7 +122,6 @@ def _(X_test, model, mtick, plt, y_test):
     plt.gca().yaxis.set_major_formatter(mtick.PercentFormatter(1, 0))
     plt.title("Calibration Curve")
     plt.show()
-    return
 
 
 @app.cell(hide_code=True)
@@ -138,7 +131,6 @@ def _(mo):
 
     En soit, ce graphe ne bloque pas la validation du modèle, elle traduit simplement de manière visuelle que le modèle a plus de difficultés à prédire avec une forte confiance des probabilités basses.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -146,9 +138,8 @@ def _(mo):
     mo.md(r"""
     ### Courbe ROC
 
-    La courbe ROC (eceiver Operating Characteristic) trace la courbe de la sensibilité du modèle en fonction de sa spécifité. En d'autres termes, il s'agit de tracer l'évolution du taux de vrais positifs en fonction du taux de faux positifs.
+    La courbe ROC (Receiver Operating Characteristic) trace la courbe de la sensibilité du modèle en fonction de sa spécifité. En d'autres termes, il s'agit de tracer l'évolution du taux de vrais positifs en fonction du taux de faux positifs.
     """)
-    return
 
 
 @app.cell
@@ -168,7 +159,6 @@ def _(X_test, model, mtick, plt, y_test):
     plt.gca().yaxis.set_major_formatter(mtick.PercentFormatter(1, 0))
     plt.title("ROC Curve", fontsize=16)
     plt.legend(loc="lower right")
-    return
 
 
 @app.cell(hide_code=True)
@@ -178,7 +168,6 @@ def _(mo):
 
     Une autre courbe également utilisée est la courbe PR (precision/recall), qui elle va tracer l'évolution de la précision en fonction du rappel.
     """)
-    return
 
 
 @app.cell
@@ -192,7 +181,6 @@ def _(X_test, model, mtick, plt, y_test):
     plt.gca().xaxis.set_major_formatter(mtick.PercentFormatter(1, 0))
     plt.gca().yaxis.set_major_formatter(mtick.PercentFormatter(1, 0))
     plt.show()
-    return
 
 
 @app.cell(hide_code=True)
@@ -206,7 +194,6 @@ def _(mo):
 
     Si l'on ne s'intéresse pas à la **spécificité**, alors la courbe PR peut être intéressante à interpréter. Dans le cas contraire, la courbe ROC pourra fournir plus d'informations.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -311,7 +298,6 @@ def _(mo):
 
     Avec $\phi_0$ la moyenne des valeurs de Shapley pour la classe positive. Les valeurs de Shapley vont être stockées dans la variable `shap_values`.
     """)
-    return
 
 
 @app.cell
@@ -337,7 +323,6 @@ def _(mo):
     Vous pouvez suivre l'évolution dans ce Git [issue](https://github.com/numba/numba/issues/10263) de la communauté
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -345,7 +330,6 @@ def _(mo):
     mo.md(r"""
     Pour interpréter plus facilement les valeurs de Shapley d'une observation, nous allons décomposer chaque variable sur un diagramme en bâtons.
     """)
-    return
 
 
 @app.cell
@@ -385,13 +369,11 @@ def _(mo):
 
     Prenons un autre utilisateur.
     """)
-    return
 
 
 @app.cell
 def _(plot_shapley_values):
     plot_shapley_values(1)
-    return
 
 
 @app.cell(hide_code=True)
@@ -401,13 +383,11 @@ def _(mo):
 
     Dans certains cas, il est possible d'interpréter globalement en affichant les valeurs de Shapley de chaque variable et de chaque observation. La variation de couleur indique si la variable a une grande valeur ou non.
     """)
-    return
 
 
 @app.cell
 def _(X_shap, shap, shap_values):
     shap.summary_plot(shap_values, X_shap, plot_size=0.8)
-    return
 
 
 @app.cell(hide_code=True)
@@ -417,13 +397,11 @@ def _(mo):
 
     Regardons en détail les valeurs de Shapley uniquement pour la variable `product_id`.
     """)
-    return
 
 
 @app.cell
 def _(X_shap, shap, shap_values):
     shap.dependence_plot("product_id", shap_values, X_shap, interaction_index=None)
-    return
 
 
 @app.cell(hide_code=True)
@@ -435,13 +413,11 @@ def _(mo):
         La valeur de Shapley ne représente pas une probabilité ! Il s'agit du calcul avant le passage par la fonction logistique.
     </div>
     """)
-    return
 
 
 @app.cell
 def _(X_shap, shap, shap_values):
     shap.dependence_plot("hour", shap_values, X_shap, interaction_index=None)
-    return
 
 
 @app.cell(hide_code=True)
@@ -449,13 +425,11 @@ def _(mo):
     mo.md(r"""
     Pour l'heure de visite, nous observons également un comportement moyen décroissant entre 5h et 17h, puis une augmentation jusqu'à 00h. Cette baisse peut s'expliquer par le fait qu'à partir de 17h, il y a beaucoup plus de connexions qu'en milieu de nuit, et que ces utilisateurs sont plus souvent indécis que ceux visitant le site la nuit.
     """)
-    return
 
 
 @app.cell
 def _(X_shap, shap, shap_values):
     shap.dependence_plot("num_views_session", shap_values, X_shap, interaction_index=None)
-    return
 
 
 @app.cell(hide_code=True)
@@ -467,7 +441,6 @@ def _(mo):
         Il faut toujours garder en tête qu'il y a des interactions entre les variables, et que le fait d'avoir des valeurs de Shapley élevées pour de faibles valeurs ne peut pas se résumérer à cette seule variable.
     </div>
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -482,7 +455,6 @@ def _(mo):
 
     > ➡️ Maintenant que avons construit notre pipeline ML, de la transformation des données à la validation, il nous faut l'appliquer non pas sur un échantillon d'un jour d'historique, mais de $7$ jours d'historique.
     """)
-    return
 
 
 @app.cell

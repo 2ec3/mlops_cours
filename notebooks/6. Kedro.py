@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.20.2"
+__generated_with = "0.26.1"
 app = marimo.App()
 
 
@@ -26,7 +26,6 @@ def _(mo):
 
     <img src="https://media.giphy.com/media/ZVUu5Pm23hDZS/giphy.gif" width="300" />
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -50,7 +49,6 @@ def _(mo):
 
     En bref, Kedro nous permet d'avoir un projet Python **entièrement pensé** pour le Machine Learning et optimisé dans ce sens. Il existe d'autres alternatives à Kedro (comme Kubeflow qui se base sur Kubernetes), mais il a l'avantage d'être rapide à prendre en main et possède une communauté déjà active.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -68,7 +66,6 @@ def _(mo):
     A vour de l'appliquer dans vos futures projets. Vous verrez que chaque cellule est sous la forme d'une fonction si vous ouvrez un notebook marimo à l'aide d'un éditeur de code de votre choix.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -80,7 +77,6 @@ def _(mo):
 
     Créons un nouveau terminal et un nouveau projet Kedro.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -88,7 +84,6 @@ def _(mo):
     mo.md(r"""
     `uvx --python 3.12 kedro new`
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -102,7 +97,6 @@ def _(mo):
     Certains développeurs n'ont pas encore migré leur code source vers python 3.14, c'est notament le cas de Kedro.
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -112,7 +106,6 @@ def _(mo):
     2. Au niveau des `projet tools`, nous saissons la valeur `1-5`
     3. Et nous n'allons pas générer de pipelines
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -156,7 +149,6 @@ def _(mo):
     Your project 'purchase-predict' has been created in the directory
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -164,7 +156,6 @@ def _(mo):
     mo.md(r"""
     Ce qui nous donne l'architecture des dossiers suivants :
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -216,7 +207,6 @@ def _(mo):
             └── test_run.py
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -237,7 +227,6 @@ def _(mo):
 
     Pour cela nous tapons la commande `uv sync`
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -267,7 +256,6 @@ def _(mo):
 
     À partir de ces données `primary.csv`, nous encoderons vers un nouveau fichier `dataset.csv` dans le dossier `feature`, dont nous récupérerons les sous-ensembles d'apprentissage et de test. Pour référencer tous ces fichiers dans le Data Catalog, nous éditons le fichier `conf/base/catalog.yml` en spécifiant le nom, le type de données et le chemin en relatif par rapport au dossier racine.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -299,7 +287,6 @@ def _(mo):
       filepath: data/05_model_input/y_test.csv
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -323,7 +310,6 @@ def _(mo):
 
     Kedro va nous permettre de créer ces pipelines, garantissant que les **artifacts** (données construites, modèles, etc) vont être disponibles pour les autres nodes du pipeline. C'est un outil essentiel car il va nous assurer que les traitements sont homogènes et que lorsque l'on souhaitera entraîner un nouveau modèle par exemple, les données subiront exactement le même traitement puisqu'elles passeront par le même pipeline. On évite ainsi les risques d'oubli ou d'erreur de cohérence entre deux exécutions successives, chose qui arrive plus souvent que l'on ne l'imagine avec les Jupyter Notebooks.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -338,7 +324,6 @@ def _(mo):
 
     Commençons tout d'abord par télécharger le fichier d'échantillon dans le dossier `data/03_primary`.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -348,7 +333,6 @@ def _(mo):
     cp data/primary.csv purchase-predict/data/03_primary/primary.csv
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -366,7 +350,6 @@ def _(mo):
     La fonction `encode_features` va récupérer `dataset`, qui correspond au fichier CSV ayant subit les transformations (notamment via Spark SQL).
     Notre IDE va se plaindre que sklearn n'est pas installé, il faudra tout simplement l'installer avec `uv add scikit-learn`
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -401,7 +384,6 @@ def _(mo):
 
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -426,7 +408,6 @@ def _(mo):
 
     L'autre fonction, `split_dataset`, opère simplement une séparation en deux sous-échantillons. L'argument `test_ratio` permettra de spécifier la proportion d'observation à considérer dans le sous-échantillon de test.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -447,7 +428,6 @@ def _(mo):
         return dict(X_train=X_train, y_train=y_train, X_test=X_test, y_test=y_test)
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -460,7 +440,6 @@ def _(mo):
     Pour effacer ce warning, nous devons installer `pandas-stubs` à l'aide de la commande `uv add pandas-stubs`
     ///
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -476,7 +455,6 @@ def _(mo):
     test_ratio: 0.3
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -488,7 +466,6 @@ def _(mo):
     - Les arguments de la fonction (sous forme de liste ou dictionnaire).
     - Les sorties du modèles (sous forme de liste ou dictionnaire).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -523,7 +500,6 @@ def _(mo):
 
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -537,7 +513,6 @@ def _(mo):
 
     ![alt](public/kedro1.jpg.jpeg)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -601,7 +576,6 @@ def _(mo):
                         INFO     Pipeline execution completed successfully in 0.3 sec.                                                    runner.py:119
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -611,7 +585,6 @@ def _(mo):
      - Pour cacher les message en lien avec la télémétrie, vous devez créer un fichier .telemetrie au même endroit que `pyproject.toml` et renseigner la ligne `consent: false`
       - Pour des éventuelles accélérations de traitement de données, lorsqu'il y a plusieurs fichier, il est peut être avantageux d'ajouter la commande ` --async` à la fin
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -631,7 +604,6 @@ def _(mo):
 
     Une fois lancé, nous pouvons y accéder [par ce lien](http://localhost:4141) :
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -647,7 +619,6 @@ def _(mo):
 
     > ➡️ Après avoir construit le pipeline de traitement de données, place au **pipeline d'entraînement du modèle**.
     """)
-    return
 
 
 if __name__ == "__main__":
